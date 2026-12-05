@@ -78,6 +78,11 @@ export default hopeTheme({
   },
 
   plugins: {
+    // 关闭"滚动时自动把 URL 同步成当前小节的 hash"。
+    // 该插件每次跨过一个小标题就 router.replace 一次 hash，
+    // 触发路由的 scrollBehavior 平滑滚回该标题，阅读时页面会自己上下跳。
+    activeHeaderLinks: false,
+
     components: {
       components: ["Badge", "VPCard"],
     },
@@ -87,18 +92,18 @@ export default hopeTheme({
     },
 
     // 站内搜索：需先安装依赖
-    // pnpm add -D @vuepress/plugin-search
+    // npm install -D @vuepress/plugin-search
     // 然后在下面开启：
     search: true,
 
     // 评论（Giscus）：需先在 GitHub 仓库开启 Discussions，再填入 repoId / categoryId
-    // comment: {
-    //   provider: "Giscus",
-    //   repo: "silverbeats/llm_infer_book",
-    //   repoId: "<REPO_ID>",
-    //   category: "Announcements",
-    //   categoryId: "<CATEGORY_ID>",
-    // },
+    comment: {
+      provider: "Giscus",
+      repo: "silverbeats/llm_infer_book",
+      repoId: "R_kgDOWG_iWA",
+      category: "Q&A",
+      categoryId: "DIC_kwDOWG_iWM4DMu50",
+    },
 
     // PWA：需先安装 @vuepress/plugin-pwa
     // pwa: {

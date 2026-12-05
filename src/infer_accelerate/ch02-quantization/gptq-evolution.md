@@ -1,10 +1,7 @@
 ---
-title: GPTQ 的数学背景
+title: 2.6 GPTQ 的数学背景
 icon: function
-order: 7
 ---
-
-# GPTQ 的数学背景
 
 要理解 GPTQ，需要先补充 **OBD → OBS → OBC & OBQ** 的演进过程。
 
@@ -14,9 +11,7 @@ order: 7
 - [\[LLM 量化系列\] GPTQ & SmoothQuant & AWQ 代码解析](https://zhuanlan.zhihu.com/p/697860995)
 :::
 
-## 4.2.1.1 数学背景补充（泰勒展开式）
-
-### 切线近似
+## 2.6.1 数学背景补充（泰勒展开式）
 
 切线是一条直线，算起来非常简单；但曲线算起来就麻烦。**切线近似**就是：在 $x=x_0$ 附近，用这条直线代替曲线。
 
@@ -40,9 +35,7 @@ $$f(x) = \sum_{i=0}^{n} \frac{f^{(i)}(x_0)}{i!}(x-x_0)^i + R_n(x)$$
 
 $$f(x) = f(x_0) + (\nabla f(x_0))^T(x-x_0) + \frac{1}{2}(x-x_0)^T H(x_0)(x-x_0) + o(\|x-x_0\|^2)$$
 
-## 4.2.1.2 OBD
-
-[论文原文（NeurIPS 1989）](https://proceedings.neurips.cc/paper/1989/file/6c9882bbac1c7093bd25041881277658-Paper.pdf)
+## 2.6.2 OBD[^1]
 
 ### 变量定义
 
@@ -144,13 +137,9 @@ f(\hat{w}) &\approx \frac{f(w)}{0!}\delta^0 + \frac{f''(w)}{2!}\delta^2 \\
 \end{aligned}
 $$
 
-## 4.2.1.3 OBS
-
-[论文原文（NeurIPS 1993）](https://proceedings.neurips.cc/paper/1993/file/b056eb1587586b71e2da9acfe4fbd19e-Paper.pdf)
+## 2.6.3 OBS[^2]
 
 ### OBD 的问题
-
-经过 OBD 的讲解，读者也可以发现 OBD 的问题：
 
 - **误差会累积。** 即便置零的是影响最小的那一批权重，累计的损失也是实实在在的。
 - **不补偿。** 权重与权重都是互相影响的，例如示例中 $H_{12} = 1 \neq 0$，这就说明 $w_1, w_2$ 之间存在耦合。若是调整 $w_1$ 的取值，是可以再进一步降低损失的，但 OBD 显然是放弃了这部分收益。
@@ -228,9 +217,7 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
 
 可以发现，相较于 OBD，OBS 调整了 $\hat{w}_1 = 1.1$，损失从原先的 0.125 降为 0.1。
 
-## 4.2.1.4 OBC & OBQ
-
-[论文原文（OpenReview）](https://openreview.net/forum?id=ksVGCOlOEba)
+## 2.6.4 OBC[^3]
 
 ### 盘点各个算法的复杂度
 
@@ -306,7 +293,7 @@ OBC 则假设"**同一列权重相关，不同列权重不相关**"。
     4.4 更新**本列**的 Hessian 逆，O(n^2)
 ```
 
-### OBQ：把 OBC 用于量化
+## 2.6.5 OBQ[^3]：把 OBC 用于量化
 
 OBQ 则将 OBC 的思想用于数据量化：在每次量化一个权重后，动态调整其他未量化的权重，抵消/降低误差的累计。
 
@@ -327,7 +314,7 @@ OBQ 的复杂度比 OBC 高的原因只在于：OBQ 是量化**所有**权重，
         4.4 更新**本列**的 Hessian 逆，O(n^2)
 ```
 
-## 演进脉络小结
+## 2.6.6 演进脉络小结
 
 | 算法 | 核心机制 | 关键假设 |
 | --- | --- | --- |
@@ -337,4 +324,11 @@ OBQ 的复杂度比 OBC 高的原因只在于：OBQ 是量化**所有**权重，
 | OBQ | 把 OBC 的列内补偿用于量化 | 列间独立 |
 | [GPTQ](./gptq.md) | 固定顺序 + Cholesky + 批处理，把 OBQ 加速到可用 | 固定顺序误差可接受 |
 
-下一步：[GPTQ](./gptq.md)
+
+## 参考文献
+
+[^1]: [Optimal Brain Damage](https://proceedings.neurips.cc/paper/1989/file/6c9882bbac1c7093bd25041881277658-Paper.pdf)
+
+[^2]: [Optimal Brain Surgeon: Extensions and performance comparisons](https://proceedings.neurips.cc/paper/1993/file/b056eb1587586b71e2da9acfe4fbd19e-Paper.pdf)
+
+[^3]: [Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning](https://openreview.net/forum?id=ksVGCOlOEba)

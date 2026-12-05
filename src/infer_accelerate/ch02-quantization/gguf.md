@@ -1,10 +1,7 @@
 ---
-title: GGUF
+title: 2.10 GGUF
 icon: file-zipper
-order: 10
 ---
-
-# GGUF
 
 ![HuggingFace 上的 GGUF 文件名示例：Q4_K_M 与 Q8_0](/assets/quantization/gguf-repo-filenames.png)
 
@@ -15,13 +12,13 @@ GGUF 有两种格式：
 
 GGUF Legacy 过程较为简单，分组量化（见 [NF4](./nf4.md) 章节），对称/非对称量化都讲过，这里就不再赘述。**重点放在 K-quants。**
 
-## K-quants 概览
+## 2.10.1 K-quants 概览
 
 GGUF K-quants 可以理解为 llama.cpp 中一种**"精打细算"的智能压缩方案**。它不同于传统量化对所有参数"一刀切"，而是通过**分块管理、双重量化和混合精度策略**，在压缩体积和保持模型质量之间找到平衡。
 
 ![K-quants 超级块分组、双重量化与元数据再量化流程](/assets/quantization/kquants-superblock.png)
 
-## 一些需要关注的知识点
+## 2.10.2一些需要关注的知识点
 
 ### 超级块（super-block）
 
@@ -170,5 +167,3 @@ def make_qkx3_quants(x, weights, nmax, rmin=-0.9, rdelta=0.05, nstep=36, use_mad
 | Q2\_K | 4 bit |
 | Q3\_K / Q4\_K / Q5\_K | 6 bit |
 | Q6\_K | INT8 |
-
-相关：[量化方法对比](./methods.md#方法对比) · [NF4 分组量化](./nf4.md) · [对称/非对称量化](./workflow.md)

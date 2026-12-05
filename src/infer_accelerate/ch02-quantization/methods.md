@@ -1,36 +1,29 @@
 ---
-title: 量化方法
+title: 2.5 量化方法
 icon: layer-group
-order: 5
 ---
 
-# 量化方法
-
-## 4.1 量化感知训练（QAT）
+## 2.5.1 量化感知训练（QAT）
 
 QAT（Quantization-Aware Training），又名在线量化（On Quantization）。
 
 需要利用**额外的训练数据**，在量化的同时结合反向传播对权重进行调整，意在确保量化模型的精度不掉点。
 
-## 4.2 后训练量化（PTQ）
+## 2.5.2 后训练量化（PTQ）
 
 PTQ（Post-Training Quantization，训练后量化），核心在于模型训练完成后，使用**少量校准数据（或者不用）**，对模型量化过程进行校准，无需重新训练或者微调模型。
 
 其中又分为两类：
 
-#### 训练后动态量化（Post-Dynamic Quantization）
-
-不使用校准数据集，直接对每一层 Layer 通过量化公式进行转换。比如 PyTorch 的 `quantize_dynamic` / `LLM.int8()`（权重量化离线做，激活的 scale 在运行时按 batch 现算）。
+1.  **训练后动态量化（Post-Dynamic Quantization）.** 不使用校准数据集，直接对每一层 Layer 通过量化公式进行转换。比如 PyTorch 的 `quantize_dynamic` / `LLM.int8()`（权重量化离线做，激活的 scale 在运行时按 batch 现算）。
+2.  **训练后校正量化（Post Calibration Quantization）.** 需要输入**有代表性的数据集**，根据模型每一层 Layer 的输入输出调整量化权重。比如 GPTQ。
 
 ::: warning 注意
 QLoRA **不属于**这一类：它只量权重（NF4 + 双重量化 + 分块），根本不碰激活，是"数据无关的静态权重量化"。
 :::
 
-#### 训练后校正量化（Post Calibration Quantization）
 
-需要输入**有代表性的数据集**，根据模型每一层 Layer 的输入输出调整量化权重。比如 GPTQ。
-
-## 方法对比
+## 2.5.3 方法对比
 
 | 技术名 | 概述 | 适用场景 | 不足 |
 | --- | --- | --- | --- |
@@ -39,7 +32,7 @@ QLoRA **不属于**这一类：它只量权重（NF4 + 双重量化 + 分块）�
 | **AWQ** | 识别显著权重 + 等价缩放（类似 SmoothQuant）<br>在不改变数学结果的前提下，提升显著权重在量化时的有效分辨率，从而保护它们免受量化误差的过度影响 | vLLM、SGLang 上推理的首选，精度普遍优于 GPTQ，而且推理更快 | 依旧是 W4A16，无法获得 INT8 Tensor Core 的计算加速，收益主要在于省显存 |
 | **GGUF** | 分组量化 + 双重量化 + 混合精度 | 个人本地推理、CPU/边缘设备、以及苹果 Mac 生态的绝对王者 | 缺乏 PagedAttention、连续批处理等为大规模服务设计的优化，在多用户并发、复杂调度和监控方面，与 vLLM 等专用服务框架存在生态差距 |
 
-## 选型速查
+## 2.5.4 选型速查
 
 | 你的场景 | 推荐 |
 | --- | --- |
@@ -48,9 +41,9 @@ QLoRA **不属于**这一类：它只量权重（NF4 + 双重量化 + 分块）�
 | 追求 INT8 端到端加速 | [SmoothQuant](./smoothquant.md)（W8A8，需硬件支持 INT8 Tensor Core） |
 | 本地 CPU / Mac / 边缘设备 | [GGUF](./gguf.md) |
 | 微调场景 | [NF4](./nf4.md)（QLoRA 基础，显存友好） |
-| 有充足算力、追求不掉点 | [QAT](#_4-1-量化感知训练-qat) |
+| 有充足算力、追求不掉点 | [QAT](#_2-5-1-量化感知训练-qat) |
 
-## 深入阅读
+## 2.5.5 深入阅读
 
 - [GPTQ](./gptq.md) —— 以及它的推导链条 [OBD → OBS → OBC & OBQ](./gptq-evolution.md)
 - [AWQ](./awq.md)

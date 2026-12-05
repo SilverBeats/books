@@ -1,16 +1,11 @@
 ---
-title: GPTQ
+title: 2.7 GPTQ
 icon: brain
-order: 6
 ---
 
-# GPTQ
+## 2.7.1 一句话概括
 
-[论文原文（OpenReview）](https://openreview.net/references/pdf?id=8H9ptvl1Xp)
-
-## 4.2.1 一句话概括
-
-简单来说，GPTQ 对某个 block 内的所有参数**逐个量化**，每个参数量化后，需要适当调整这个 block 内**其他未量化的参数**，以弥补量化造成的精度损失。
+简单来说，GPTQ[^1] 对某个 block 内的所有参数**逐个量化**，每个参数量化后，需要适当调整这个 block 内**其他未量化的参数**，以弥补量化造成的精度损失。
 
 思想起源于 Yann LeCun 在 1989 年提出的 **OBD** 算法（NIPS 1989，论文集 1990 年出版，故有 1990 的说法），随后 **OBS**、**OBQ** 等方法不断改进，**GPTQ 是 OBQ 方法的加速版**。
 
@@ -20,9 +15,7 @@ order: 6
 [GPTQ 的数学背景](./gptq-evolution.md) —— 泰勒展开、OBD、OBS、OBC & OBQ 的完整推导。
 :::
 
-## 4.2.1.5 GPTQ 的工程加速
-
-经过前面 4 个小节，GPTQ 的前置知识已经补充完整。
+## 2.7.2 GPTQ 的工程加速
 
 GPTQ 继承 "OBC & OBQ" 的思想——**逐权重量化 + Hessian 补偿**——并进行工程加速：**近似 Hessian、Cholesky 分解、批处理更新 Hessian 逆**，把大模型量化从"不可行"变成"几十分钟可行"。
 
@@ -59,7 +52,7 @@ GPTQ 作者提出一个经验发现：对于大规模、参数众多的层，即
 
 分解 Hessian 逆，在增强稳定性的同时，不再需要对 Hessian 矩阵做更新计算，进一步减少计算量。
 
-## 小结
+## 2.7.3 小结
 
 | 维度 | OBC / OBQ | GPTQ |
 | --- | --- | --- |
@@ -68,9 +61,11 @@ GPTQ 作者提出一个经验发现：对于大规模、参数众多的层，即
 | 并行性 | 列间无法用矩阵加速 | 可用矩阵加速库 |
 | 适用规模 | 小模型 / 理论分析 | 大模型工程落地 |
 
-## 局限
+## 2.7.4 局限
 
 - 只考虑**权重量化**，不处理激活中的离群通道（校准集中的离群 $x$ 会影响 Hessian 估计与误差补偿）——这是 [SmoothQuant](./smoothquant.md) 和 [AWQ](./awq.md) 要解决的问题；
 - 依赖校准集，可能过拟合。
 
-相关：[量化方法对比](./methods.md#方法对比) · [数学背景](./gptq-evolution.md) · [AWQ](./awq.md) · [SmoothQuant](./smoothquant.md)
+
+## 参考文献
+[^1]: [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
