@@ -1,11 +1,10 @@
-# LLM 推理手册
+# 个人学习笔记汇总
 
-一份关于大模型推理加速的学习笔记，用 VuePress 2 + vuepress-theme-hope 构建。
+学习笔记，用 VuePress 2 + vuepress-theme-hope 构建。
 
 ## 环境要求
 
 - Node.js 20.19+ 或 22.12+（Vite 8 的要求）
-- **只使用 npm**，不要用 pnpm / yarn 安装依赖——项目里没有 `pnpm-lock.yaml`，唯一有效的 lockfile 是 `package-lock.json`
 
 ## 常用命令
 

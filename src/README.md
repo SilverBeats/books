@@ -12,7 +12,7 @@ tagline:
 actions:
   - text: 开始阅读
     icon: book
-    link: /quantization/
+    link: /infer_accelerate/
     type: primary
 
 
