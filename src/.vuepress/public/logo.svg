@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="32" height="32" role="img" aria-label="LLM 推理手册">
+  <defs>
+    <linearGradient id="navLogo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6f8cff"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#navLogo)"/>
+  <path d="M73 24 L42 70 h19 l-7 34 33-48H68z" fill="#ffffff"/>
+</svg>

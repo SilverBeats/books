@@ -1,0 +1,22 @@
+{
+  "name": "llm_infer_book",
+  "description": " 笔记文档",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "docs:build": "vuepress-vite build src",
+    "docs:clean-dev": "vuepress-vite dev src --clean-cache",
+    "docs:dev": "vuepress-vite dev src",
+    "docs:update-package": "pnpm dlx vp-update"
+  },
+  "devDependencies": {
+    "@vuepress/bundler-vite": "2.0.0-rc.32",
+    "@vuepress/plugin-search": "2.0.0-rc.139",
+    "katex": "^0.19.1",
+    "sass-embedded": "^1.108.2",
+    "vue": "^3.5.45",
+    "vuepress": "2.0.0-rc.32",
+    "vuepress-theme-hope": "2.0.0-rc.111"
+  }
+}

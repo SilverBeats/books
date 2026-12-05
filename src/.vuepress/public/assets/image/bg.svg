@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bgLight" cx="18%" cy="8%" r="95%">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="55%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </radialGradient>
+    <pattern id="dotsLight" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#64748b" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bgLight)"/>
+  <rect width="1600" height="900" fill="url(#dotsLight)"/>
+</svg>
