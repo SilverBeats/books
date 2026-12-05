@@ -22,7 +22,9 @@ jobs:
 
       - name: 设置 pnpm
         uses: pnpm/action-setup@v6
-
+        with:
+          # 固定 pnpm 版本（与本地开发一致：pnpm 12.26.0）
+          version: 12.26.0
 
       - name: 设置 Node.js
         uses: actions/setup-node@v6
@@ -31,9 +33,7 @@ jobs:
           cache: pnpm
 
       - name: 安装依赖
-        run: |
-          corepack enable
-          pnpm ci
+        run: pnpm ci --frozen-lockfile
 
       - name: 构建文档
         env:
