@@ -9,9 +9,9 @@ export default defineUserConfig({
   locales: {
     "/": {
       lang: "zh-CN",
-      title: "LLM 推理手册",
+      title: "个人笔记",
       description:
-        "大模型推理与优化笔记手册：模型量化、Attention 与 KVCache、推理引擎、显存与性能。",
+        "个人笔记集：学习笔记、读书笔记与技术手记。收录大模型推理与优化、模型量化、KV Cache、推理系统与性能评测等内容，持续扩充。",
     },
   },
 

@@ -1,1 +1,39 @@
-// 全局自定义样式放在这里
+div[class*="language-"] {
+  max-height: 480px;      /* 你想要的最高高度 */
+  overflow-y: auto;
+}
+
+div[class*="language-"].line-numbers-mode .line-numbers {
+  height: auto;
+  min-height: 100%;
+}
+
+div[class*="language-"] .vp-copy-code-button {
+  position: sticky;
+  top: 8px;
+  float: right;
+  margin-right: 8px;
+}
+
+div[class*="language-"] {
+  max-height: 480px;
+  overflow-y: auto;
+
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: var(--vp-c-border, var(--c-border, #ccc)) transparent;
+
+  /* WebKit */
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--vp-c-border, var(--c-border, #ccc));
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
