@@ -4,7 +4,7 @@ import theme from "./theme.js";
 
 export default defineUserConfig({
   // 部署在 GitHub Pages 项目页：https://silverbeats.github.io/llm_infer_book/
-  base: "/llm_infer_book/",
+  base: "/books/",
 
   locales: {
     "/": {
