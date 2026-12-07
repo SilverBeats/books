@@ -43,9 +43,9 @@ icon: arrows-split-up-and-left
 
 ## 2.3.2 非对称量化（仿射量化：仍是线性的，只是零点不为 0）
 
-![非对称量化示意：原区间 [-7.59, 10.8] → INT8 [-128, 127]，需要 zero_point 偏移](/assets/quantization/asymmetric-quant-diagram.png)
+![非对称量化示意：原区间 [-7.59, 10.8] → INT8 [-128, 127]，需要 zero_point 偏移](/assets/infer_accelerate/asymmetric-quant-diagram.png)
 
-![非对称量化的 PyTorch 实现](/assets/quantization/asymmetric-quant-code.png)
+![非对称量化的 PyTorch 实现](/assets/infer_accelerate/asymmetric-quant-code.png)
 
 对于非对称量化使用**完整的区间长度**。
 
