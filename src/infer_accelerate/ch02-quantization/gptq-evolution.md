@@ -177,7 +177,7 @@ $e_i^T$ 是第 $i$ 个单位向量，$e_i^T \delta = \delta_i$。
 
 ::: details 拉格朗日-百度百科
 
- ![拉格朗日乘子法求解带约束的极值问题](/assets/quantization/lagrange-multiplier.png)
+ ![拉格朗日乘子法求解带约束的极值问题](/assets/infer_accelerate/lagrange-multiplier.png)
 :::
 
 $$
