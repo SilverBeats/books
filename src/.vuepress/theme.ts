@@ -13,10 +13,10 @@ export default hopeTheme({
 
   logo: "/logo.svg",
 
-  repo: "silverbeats/llm_infer_book",
+  repo: "silverbeats/books",
 
   // 文档在仓库中的位置，决定"在 GitHub 上编辑此页"的链接路径
-  docsRepo: "silverbeats/llm_infer_book",
+  docsRepo: "silverbeats/books",
   docsBranch: "main",
   docsDir: "src",
 
