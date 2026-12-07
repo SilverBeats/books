@@ -22,19 +22,13 @@ npm run docs:clean-dev  # 清掉缓存再启动（改了主题配置、样式不
 - **文章标题。** 每页的标题写在 frontmatter 的 `title` 里，正文不再写一级标题
 - **参考文献。** 参考文献用脚注：正文写 `[^1]`，文末写 `[^1]: [题名](链接)`
 - **navbar&sidebar。** 当添加了book、book 章节，需要修改 `src/.vuepress/navbar/index.ts` 和 `src/.vuepress/sidebar/index.ts`
-
-::: tip 笔记 frontmatter
+- **vuepress frontmatter。** 可用的 icon：[地址](https://icon-sets.iconify.design/)；`title` 、`author` 是必须的，其他的可选，frontmatter 还能写什么，请自行查阅 vuepress 文档
 
 ```markdown
 ---
 title: 章节名称
 author:
 icon:
+comment: false
 ---
 ```
-- 可用的 icon：[地址](https://icon-sets.iconify.design/)
-- title 、author 是必须的，其他的可选，frontmatter 还能写什么，请自行查阅 vuepress 文档
-:::
-
-## 如何贡献
-

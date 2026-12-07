@@ -1,8 +1,8 @@
 ---
 title: 3.5 注意力计算
+author: silverbeats
 icon: bolt
 ---
-
 # 3.5 注意力计算
 
 KV 的字节数压下来了，但每一步仍要把这份缓存从头读一遍。所以真正决定长上下文速度的，是"读得够不够快、算得够不够省"。这一节从 decode 阶段的注意力出发，先算清楚它到底卡在哪，再看三条加速路线。
@@ -68,9 +68,9 @@ decode 阶段的注意力是带宽受限的：算 87 微秒、读 3 毫秒，差
 ## 参考文献
 
 [^1]: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
-
+    
 [^2]: [FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning](https://arxiv.org/abs/2307.08691)
-
+    
 [^3]: [FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision](https://arxiv.org/abs/2407.08608)
-
+    
 [^4]: [SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration](https://arxiv.org/abs/2410.02367)

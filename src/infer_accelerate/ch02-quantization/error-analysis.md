@@ -1,8 +1,8 @@
 ---
 title: 2.5 误差从哪来
+author: silverbeats
 icon: triangle-exclamation
 ---
-
 # 2.5 误差从哪来
 
 [2.3](./mechanics.md) 和 [2.4](./nonuniform.md) 讲的是"怎么把一个实数塞进格子"，[2.6](./methods.md) 以后讲的是"用哪些方法把损失补回来"。中间隔着一个必须回答的问题：**损失到底长什么样**。如果误差是均匀的，那所有方法都会退化成"把格子调细一点"；正因为不均匀，才有了一整章的方法论。
@@ -49,11 +49,11 @@ $$
 
 把上面的机制摊开看，能动手的地方只有三处，后面所有方法都可以归到其中之一：
 
-| 动手的地方 | 具体做法 | 代表方法 |
-| --- | --- | --- |
-| 选择哪些参数先被牺牲 | 按重要性排序，先量化不重要的 | OBD、OBS、OBQ、GPTQ |
-| 修改剩下的参数 | 用量化误差反推补偿量，重新分配 | OBS、OBQ、GPTQ |
-| 修改缩放本身 | 给难量化的通道更大/更小的缩放 | AWQ、SmoothQuant |
+| 动手的地方           | 具体做法                       | 代表方法            |
+| -------------------- | ------------------------------ | ------------------- |
+| 选择哪些参数先被牺牲 | 按重要性排序，先量化不重要的   | OBD、OBS、OBQ、GPTQ |
+| 修改剩下的参数       | 用量化误差反推补偿量，重新分配 | OBS、OBQ、GPTQ      |
+| 修改缩放本身         | 给难量化的通道更大/更小的缩放  | AWQ、SmoothQuant    |
 
 第三类值得单独说一句：它不改变"每个参数占几位"，而是改变"这几位怎么分配到不同通道上"。AWQ 让重要通道的格子变密，SmoothQuant 把激活的难度搬到权重上——两者都不用量化误差数据，只依赖激活的统计量，因此比前两类便宜得多。
 
@@ -64,5 +64,5 @@ $$
 ## 参考文献
 
 [^1]: [AWQ: Activation-aware Weight Quantization for On-Device LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
-
+    
 [^2]: [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438)

@@ -1,5 +1,6 @@
 ---
 title: 4.2 稀疏激活：MoE
+author: silverbeats
 icon: sitemap
 ---
 # 4.2 稀疏激活：MoE

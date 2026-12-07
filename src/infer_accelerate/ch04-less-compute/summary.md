@@ -1,5 +1,6 @@
 ---
 title: 4.7 组合与取舍
+author: silverbeats
 icon: scale-balanced
 ---
 # 4.7 组合与取舍

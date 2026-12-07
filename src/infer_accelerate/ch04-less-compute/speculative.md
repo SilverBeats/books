@@ -1,5 +1,6 @@
 ---
 title: 4.4 更少的串行步数：投机解码
+author: silverbeats
 icon: bolt
 ---
 # 4.4 更少的串行步数：投机解码

@@ -1,5 +1,6 @@
 ---
 title: 5.4 调度策略：排队规则决定吞吐
+author: silverbeats
 icon: list-ol
 ---
 # 5.4 调度策略：排队规则决定吞吐

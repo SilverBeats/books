@@ -1,5 +1,6 @@
 ---
 title: 2.9 AWQ(Activation-aware Weight Quantization)
+author: silverbeats
 icon: magnifying-glass
 ---
 # 2.9 AWQ(Activation-aware Weight Quantization)
@@ -56,7 +57,9 @@ $\Delta Y \approx X \cdot \Delta W$，虽然 $W_{1,:}$ 权重本身很小，但�
 
 AWQ 作者发现，缩放因子 $s$ 与输入 $X$ 的分布密切相关，$X$ 的 act_mean 可以作为初始的缩放因子：
 
-$$s = \text{act\_mean}^{\alpha}$$
+$$
+s = \text{act\_mean}^{\alpha}
+$$
 
 $\alpha$ 是一个**超参数**，通过网格搜索确定：在校准数据集上测试多个不同的 $\alpha$，对每个 $\alpha$ 计算量化后的性能指标（比如 PPL）。
 
@@ -78,13 +81,15 @@ $$
 
 ::: tip 与 SmoothQuant 的区别
 两者都做"数学等价的缩放变换"，但目标不同：
+
 - [SmoothQuant](./smoothquant.md) 把**激活的离群值**迁移到权重，目标是让**激活**更容易量化（W8A8）；
 - AWQ 只缩放**显著通道**，目标是保护**权重的有效分辨率**，让**权重**量化更准（W4A16）。
-:::
+  :::
 
 ## 2.9.5 代码实操
 
 ::: details AWQ代码示例
+
 ```python
 import os
 
@@ -116,16 +121,19 @@ model.save_quantized(quantized_dir)
 tokenizer.save_pretrained(quantized_dir)
 print(f'Model is quantized and saved at "{quantized_dir}"')
 ```
+
 :::
 
 > [!Warning]
->  AWQ 加载数据的代码： `awq/utils/calib_data.py:get_calib_dataset` 加载数据的逻辑是：
+> AWQ 加载数据的代码： `awq/utils/calib_data.py:get_calib_dataset` 加载数据的逻辑是：
+>
 > 1. 逐条数据与 max_seq_len = 20 比较，单条数据长度过长不要
 > 2. 所有数据进行拼接，得到 `X=[1, total_seq_len=28]` 的 tensor
 > 3. 基于 max_seq_len 将 `X` 进行分组，得到 `[1, 20]` 和 `[1, 8]` 两个tensor
 > 4. 抛弃 `[1, 8]`
 >
 > 基于上述的逻辑，读者在写toy代码时要注意：
+>
 > 1. **数据量最好大于1**。当数据只有1条时，长度大于max_seq_len 会被抛弃（流程第1步）；长度小于max_seq_len也会被抛弃（流程第2步）。除非数据长度正好与 max_seq_len 一致。
 
 ## 小结

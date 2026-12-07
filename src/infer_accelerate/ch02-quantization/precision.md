@@ -1,5 +1,6 @@
 ---
 title: 2.2 量化精度
+author: silverbeats
 icon: table-cells
 ---
 # 2.2 量化精度

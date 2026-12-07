@@ -1,5 +1,6 @@
 ---
 title: 5.2 批处理：把"等"变成"凑"
+author: silverbeats
 icon: layer-group
 ---
 # 5.2 批处理：把"等"变成"凑"

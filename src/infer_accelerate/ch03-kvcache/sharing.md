@@ -1,8 +1,8 @@
 ---
 title: 3.8 复用与共享
+author: silverbeats
 icon: share-nodes
 ---
-
 # 3.8 复用与共享
 
 前面三节都在压"一份 KV 有多少字节"。但在真实服务里，很多时候**同一份 KV 根本不需要算第二遍**——系统提示词是共享的、多轮对话的前缀是重叠的、同一个文档会被反复问。这一节讲的是在这层"浪费"上做文章。
@@ -35,11 +35,11 @@ PD 分离（prefill-decode disaggregation）把它们拆到不同的机器池：
 
 PD 分离的代价很直接：一份 KV 要在网络上走一趟。还是那个 32K 上下文的例子，一份 KV 是 10 GB。按不同互联算一下传输时间：
 
-| 互联 | 带宽 | 传 10 GB |
-| --- | --- | --- |
-| PCIe 5.0 ×16 | 64 GB/s | 约 160 ms |
-| InfiniBand 400G | 50 GB/s | 约 200 ms |
-| NVLink（同机） | 900 GB/s | 约 12 ms |
+| 互联            | 带宽     | 传 10 GB  |
+| --------------- | -------- | --------- |
+| PCIe 5.0 ×16   | 64 GB/s  | 约 160 ms |
+| InfiniBand 400G | 50 GB/s  | 约 200 ms |
+| NVLink（同机）  | 900 GB/s | 约 12 ms  |
 
 与 decode 每步 3 ms 的量级相比，跨机的 200 ms 是一笔不小的开销——它必须被"prefill 与 decode 重叠执行"掩盖掉，否则 PD 分离就是亏的。这也解释了为什么 KV 量化和 PD 分离会一起用：**把 KV 压到 4 bit，传输量直接降到 1/4**，跨机传输从 200 ms 变成 50 ms。
 
@@ -57,7 +57,7 @@ PD 分离的代价很直接：一份 KV 要在网络上走一趟。还是那个 
 ## 参考文献
 
 [^1]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
-
+    
 [^2]: [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
-
+    
 [^3]: [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)
