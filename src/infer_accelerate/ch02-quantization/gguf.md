@@ -2,10 +2,9 @@
 title: 2.11 GGUF
 icon: file-zipper
 ---
-
 # 2.11 GGUF
 
-![HuggingFace 上的 GGUF 文件名示例：Q4_K_M 与 Q8_0](/assets/quantization/gguf-repo-filenames.png)
+![Modelscope 上的 GGUF 文件名示例：Q4_K_M 与 Q8_0](/assets/infer_accelerate/gguf-repo-filenames.png)
 
 GGUF 有两种格式：
 
@@ -18,7 +17,7 @@ GGUF Legacy 过程较为简单，分组量化（见 [NF4](./nonuniform.md) 章�
 
 GGUF K-quants 可以理解为 llama.cpp 中一种**"精打细算"的智能压缩方案**。它不同于传统量化对所有参数"一刀切"，而是通过**分块管理、双重量化和混合精度策略**，在压缩体积和保持模型质量之间找到平衡。
 
-![K-quants 超级块分组、双重量化与元数据再量化流程](/assets/quantization/kquants-superblock.png)
+![K-quants 超级块分组、双重量化与元数据再量化流程](/assets/infer_accelerate/kquants-superblock.png)
 
 ## 2.11.2 一些需要关注的知识点
 
@@ -28,10 +27,10 @@ K-quants 中的所有计算都以 super-block 为单位，**1 块 = 256 个权�
 
 每个超级块能够划分成几组，也是定死的（能自定义但是要申请 type id）：
 
-| 量化类型 | 子块组数 | 每组（子块）权重数 |
-| --- | --- | --- |
-| `Q4_K` / `Q5_K` | 8 组 | 32 |
-| `Q2_K` / `Q3_K` / `Q6_K` | 16 组 | 16 |
+| 量化类型                       | 子块组数 | 每组（子块）权重数 |
+| ------------------------------ | -------- | ------------------ |
+| `Q4_K` / `Q5_K`            | 8 组     | 32                 |
+| `Q2_K` / `Q3_K` / `Q6_K` | 16 组    | 16                 |
 
 ### 计算 scale（缩放因子）$s_j$ 和 min（偏移量）$m_j$
 
@@ -164,11 +163,11 @@ def make_qkx3_quants(x, weights, nmax, rmin=-0.9, rdelta=0.05, nstep=36, use_mad
 
 ### $L_s, L_m$ 的位数
 
-| 量化类型 | $L_s, L_m$ 位数 |
-| --- | --- |
-| Q2\_K | 4 bit |
-| Q3\_K / Q4\_K / Q5\_K | 6 bit |
-| Q6\_K | INT8 |
+| 量化类型              | $L_s, L_m$ 位数 |
+| --------------------- | ----------------- |
+| Q2\_K                 | 4 bit             |
+| Q3\_K / Q4\_K / Q5\_K | 6 bit             |
+| Q6\_K                 | INT8              |
 
 ## 小结
 

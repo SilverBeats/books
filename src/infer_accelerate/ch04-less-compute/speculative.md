@@ -1,9 +1,7 @@
 ---
 title: 4.4 更少的串行步数：投机解码
 icon: bolt
-order: 4
 ---
-
 # 4.4 更少的串行步数：投机解码
 
 ## 4.4.1 病根在"一次一个"
@@ -51,11 +49,11 @@ $\alpha = 0.8$、$\gamma = 4$ 时是 3.36 个；$\alpha = 0.6$、$\gamma = 4$ �
 
 ## 4.4.5 三种实现
 
-| 方式 | 猜的人是谁 | 特点 |
-| --- | --- | --- |
-| 独立 draft 模型 | 另一个小模型 | 最简单，但要额外显存与一份对齐的 tokenizer |
-| Medusa | 在 target 上加多个解码头 | 不引入第二个模型，各头并行预测不同偏移 |
-| EAGLE | 复用 target 的隐状态做自回归 | 接受率更高，但实现耦合更深 |
+| 方式            | 猜的人是谁                   | 特点                                       |
+| --------------- | ---------------------------- | ------------------------------------------ |
+| 独立 draft 模型 | 另一个小模型                 | 最简单，但要额外显存与一份对齐的 tokenizer |
+| Medusa          | 在 target 上加多个解码头     | 不引入第二个模型，各头并行预测不同偏移     |
+| EAGLE           | 复用 target 的隐状态做自回归 | 接受率更高，但实现耦合更深                 |
 
 还有一个几乎零成本的变体：**n-gram 查找**——从上文里找相同的后缀，把它后面的 token 直接拿来当猜测。适合有大量重复结构的输入（比如让模型改写一段已有的代码）。
 
@@ -74,7 +72,7 @@ $\alpha = 0.8$、$\gamma = 4$ 时是 3.36 个；$\alpha = 0.6$、$\gamma = 4$ �
 ## 参考文献
 
 [^1]: [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
-
+    
 [^2]: [Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://arxiv.org/abs/2401.10774)
-
+    
 [^3]: [EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty](https://arxiv.org/abs/2406.16858)

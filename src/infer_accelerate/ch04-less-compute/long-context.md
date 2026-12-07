@@ -1,19 +1,17 @@
 ---
 title: 4.6 长度怎么延伸
 icon: ruler-horizontal
-order: 6
 ---
-
 # 4.6 长度怎么延伸
 
 ## 4.6.1 长度的三道坎
 
 把上下文从 8K 推到 1M，不是把窗口参数改大就行。有三件事会先坏掉：
 
-| 坎 | 坏在哪 | 靠什么解 |
-| --- | --- | --- |
-| 位置 | 模型没见过这么远的相对位置 | 位置编码外推 |
-| 记忆 | KV 线性增长，显存放不下 | 第 3 章的四条路线 |
+| 坎   | 坏在哪                     | 靠什么解                  |
+| ---- | -------------------------- | ------------------------- |
+| 位置 | 模型没见过这么远的相对位置 | 位置编码外推              |
+| 记忆 | KV 线性增长，显存放不下    | 第 3 章的四条路线         |
 | 训练 | 长文档数据稀少、训练成本高 | 合成数据 + 分阶段长度扩展 |
 
 这一节只讲第一和第三道——记忆那道是第 3 章的事，但它在这里变成约束：**长度每翻一倍，KV 就翻一倍，所以"能支持多长"最终由显存决定，而不是由位置编码决定。**
@@ -31,11 +29,11 @@ order: 6
 
 ## 4.6.3 三种外推方案
 
-| 方案 | 做法 | 思路 |
-| --- | --- | --- |
-| 位置插值 | 把位置 $t$ 缩成 $t \cdot T_{\text{train}}/T_{\text{new}}$ | 把新长度"压回"训练区间 |
-| NTK-aware | 只放大低频维度的底数，高频不动 | 高频保持分辨率，低频延长周期 |
-| YaRN | 分段处理 + 温度修正 | 不同频段用不同缩放，并修正 attention 的熵 |
+| 方案      | 做法                                                          | 思路                                      |
+| --------- | ------------------------------------------------------------- | ----------------------------------------- |
+| 位置插值  | 把位置 $t$ 缩成 $t \cdot T_{\text{train}}/T_{\text{new}}$ | 把新长度"压回"训练区间                    |
+| NTK-aware | 只放大低频维度的底数，高频不动                                | 高频保持分辨率，低频延长周期              |
+| YaRN      | 分段处理 + 温度修正                                           | 不同频段用不同缩放，并修正 attention 的熵 |
 
 位置插值的代价最直观：把 128K 压进 8K 的区间，相邻 token 的位置差从 1 变成 1/16，**分辨率下降 16 倍**——近处的区分能力被牺牲了。NTK-aware 与 YaRN 都是在补这个损失：保住高频（近处精细），只拉伸低频（远处可达）。
 
@@ -72,9 +70,9 @@ order: 6
 ## 参考文献
 
 [^1]: [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
-
+    
 [^2]: [YaRN: Efficient Context Window Extension of Large Language Models](https://arxiv.org/abs/2309.00071)
-
-[^3]: [RULER: What's the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
-
+    
+[^3]: [RULER: What&amp;#39;s the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
+    
 [^4]: [LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks](https://arxiv.org/abs/2412.15204)
