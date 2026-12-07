@@ -1,5 +1,6 @@
 ---
 title: 第 1 章 背景概述
+author: silverbeats
 icon: circle-info
 ---
 ## 1.1 从序列模型到 Transformer

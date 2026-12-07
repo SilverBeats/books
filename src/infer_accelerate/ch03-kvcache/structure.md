@@ -1,8 +1,8 @@
 ---
 title: 3.3 改结构：从 MHA 到 MLA
+author: silverbeats
 icon: sitemap
 ---
-
 # 3.3 改结构：从 MHA 到 MLA
 
 3.2 的公式里，$2 \times n_{\text{kv}} \times d_h$ 这一项由模型结构直接决定。它不是精度问题，也不能靠量化解决——但它是**收益最大的一刀**，因为改的是"根本不需要存那么多"。
@@ -52,11 +52,11 @@ MLA 的关键工程点在于**矩阵吸收**：训练时 $K = c_t W_{UK}$，但�
 
 ## 3.3.5 三条路的代价
 
-| | 每 token 字节 | 能否事后改 | 主要代价 |
-| --- | --- | --- | --- |
-| MHA → GQA | 降 $n_h/g$ 倍 | 否，要预训练 | 表达力下降 |
-| MHA → MLA | 降约 50 倍 | 否，要重训 | 结构复杂、量化更难 |
-| 稀疏 | 降 $k/T$ 倍 | 部分可以 | 长程依赖可能丢失 |
+|            | 每 token 字节   | 能否事后改   | 主要代价           |
+| ---------- | --------------- | ------------ | ------------------ |
+| MHA → GQA | 降 $n_h/g$ 倍 | 否，要预训练 | 表达力下降         |
+| MHA → MLA | 降约 50 倍      | 否，要重训   | 结构复杂、量化更难 |
+| 稀疏       | 降 $k/T$ 倍   | 部分可以     | 长程依赖可能丢失   |
 
 一句话：**结构改动收益最大、代价也最大——它发生在训练阶段，推理时只能接受既成事实**。所以在推理侧真正能动的，是公式里剩下的那个因子：每个元素用几个字节，也就是 [3.4](./kv-quant.md)。
 
@@ -67,5 +67,5 @@ MLA 的关键工程点在于**矩阵吸收**：训练时 $K = c_t W_{UK}$，但�
 ## 参考文献
 
 [^1]: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
-
+    
 [^2]: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)

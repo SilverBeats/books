@@ -1,5 +1,6 @@
 ---
 title: 5.5 vLLM 的架构
+author: silverbeats
 icon: cubes
 ---
 # 5.5 vLLM 的架构

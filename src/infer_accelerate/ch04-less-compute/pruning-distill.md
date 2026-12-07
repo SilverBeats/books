@@ -1,5 +1,6 @@
 ---
 title: 4.3 更小的模型：剪枝与蒸馏
+author: silverbeats
 icon: scissors
 ---
 # 4.3 更小的模型：剪枝与蒸馏

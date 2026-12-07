@@ -1,5 +1,6 @@
 ---
 title: 5.6 vLLM-Ascend：换一套硬件栈
+author: silverbeats
 icon: microchip
 ---
 # 5.6 vLLM-Ascend：换一套硬件栈

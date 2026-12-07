@@ -1,5 +1,6 @@
 ---
 title: 2.3 量化流程
+author: silverbeats
 icon: arrows-split-up-and-left
 ---
 # 2.3 量化流程

@@ -1,5 +1,6 @@
 ---
 title: 3.6 线性注意力
+author: silverbeats
 icon: infinity
 ---
 # 3.6 线性注意力

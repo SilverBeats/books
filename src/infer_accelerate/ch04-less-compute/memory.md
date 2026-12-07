@@ -1,5 +1,6 @@
 ---
 title: 4.5 历史怎么压缩
+author: silverbeats
 icon: box-archive
 ---
 # 4.5 历史怎么压缩

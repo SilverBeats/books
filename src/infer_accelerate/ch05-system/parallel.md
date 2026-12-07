@@ -1,5 +1,6 @@
 ---
 title: 5.7 并行与通信：卡多了不一定快
+author: silverbeats
 icon: network-wired
 ---
 # 5.7 并行与通信：卡多了不一定快

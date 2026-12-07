@@ -1,5 +1,6 @@
 ---
 title: 5.10 综合：把所有手段放回同一张账
+author: silverbeats
 icon: calculator
 ---
 # 5.10 综合：把所有手段放回同一张账

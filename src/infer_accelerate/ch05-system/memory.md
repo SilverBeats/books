@@ -1,5 +1,6 @@
 ---
 title: 5.3 显存管理：分页、共享与换出
+author: silverbeats
 icon: memory
 ---
 # 5.3 显存管理：分页、共享与换出

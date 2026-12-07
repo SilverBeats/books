@@ -1,5 +1,6 @@
 ---
 title: 2.4 NF4(4-bit NormalFloat)
+author: silverbeats
 icon: table-cells
 ---
 # 2.4 NF4(4-bit NormalFloat)

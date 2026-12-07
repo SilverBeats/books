@@ -1,17 +1,18 @@
 ---
 title: 2.7 GPTQ 的数学背景
+author: silverbeats
 icon: function
 ---
-
 # 2.7 GPTQ 的数学背景
 
 要理解 GPTQ，需要先补充 **OBD → OBS → OBC & OBQ** 的演进过程。
 
 ::: tip 参考文档
+
 - [QLoRA、GPTQ：模型量化概述](https://zhuanlan.zhihu.com/p/646210009)
 - [一文搞懂大模型量化技术：GGUF、GPTQ、AWQ](https://zhuanlan.zhihu.com/p/1899107168172630461)
-- [\[LLM 量化系列\] GPTQ & SmoothQuant & AWQ 代码解析](https://zhuanlan.zhihu.com/p/697860995)
-:::
+- [\[LLM 量化系列\] GPTQ &amp; SmoothQuant &amp; AWQ 代码解析](https://zhuanlan.zhihu.com/p/697860995)
+  :::
 
 ## 2.7.1 数学背景补充（泰勒展开式）
 
@@ -19,7 +20,9 @@ icon: function
 
 以 $f(x)=x^2$ 为例，$f(x)$ 在 $x=1$ 处的斜率是 2，切线方程是 $g(x)=2x-1$。现在利用 $g(x)$ 切线方程去估算 $f(1+\delta)$ 的取值：
 
-$$g(1+\delta) = 2(1+\delta) - 1 = 1 + 2\delta = f(1) + 2\delta$$
+$$
+g(1+\delta) = 2(1+\delta) - 1 = 1 + 2\delta = f(1) + 2\delta
+$$
 
 **几何直觉**：从 $x=1$ 出发，沿着切线方向走一小段 $\delta$，达到的高度就是近似值。
 
@@ -27,7 +30,9 @@ $$g(1+\delta) = 2(1+\delta) - 1 = 1 + 2\delta = f(1) + 2\delta$$
 
 **泰勒展开式**：设 $f(x)$ 在 $x_0$ 处有 $n+1$ 阶的连续导数，则其在 $x_0$ 附近的泰勒展开式为
 
-$$f(x) = \sum_{i=0}^{n} \frac{f^{(i)}(x_0)}{i!}(x-x_0)^i + R_n(x)$$
+$$
+f(x) = \sum_{i=0}^{n} \frac{f^{(i)}(x_0)}{i!}(x-x_0)^i + R_n(x)
+$$
 
 - $x_0$ 是展开的展开点（基准点），对应示例中的 $x=1$
 - $x$ 是展开点附近的新点，对应示例中的 $x=1+\delta$
@@ -35,7 +40,9 @@ $$f(x) = \sum_{i=0}^{n} \frac{f^{(i)}(x_0)}{i!}(x-x_0)^i + R_n(x)$$
 
 **多元泰勒展开式**：
 
-$$f(x) = f(x_0) + (\nabla f(x_0))^T(x-x_0) + \frac{1}{2}(x-x_0)^T H(x_0)(x-x_0) + o(\|x-x_0\|^2)$$
+$$
+f(x) = f(x_0) + (\nabla f(x_0))^T(x-x_0) + \frac{1}{2}(x-x_0)^T H(x_0)(x-x_0) + o(\|x-x_0\|^2)
+$$
 
 ## 2.7.2 OBD[^1]
 
@@ -106,7 +113,9 @@ OBD 方法中，将 $\frac{1}{2}H_{kk}w_k^2$ 定义为权重 $w_k$ 的**重要�
 
 另外，关键的 $H$ 依赖于输入 $x$，可直接构建。在上述示例中，输入的两个样本
 
-$$X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}, \quad H = X^T X = \begin{pmatrix} 5 & 1 \\ 1 & 1 \end{pmatrix}$$
+$$
+X = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}, \quad H = X^T X = \begin{pmatrix} 5 & 1 \\ 1 & 1 \end{pmatrix}
+$$
 
 ### OBD 整个流程归纳
 
@@ -158,7 +167,9 @@ $$
 
 OBS 的解就是：
 
-$$\underset{\delta}{\text{min}}\;\;\frac{1}{2}\delta^T H \delta \quad s.t. \quad e^T_i \delta = -w_i$$
+$$
+\underset{\delta}{\text{min}}\;\;\frac{1}{2}\delta^T H \delta \quad s.t. \quad e^T_i \delta = -w_i
+$$
 
 $e_i^T$ 是第 $i$ 个单位向量，$e_i^T \delta = \delta_i$。
 
@@ -180,8 +191,6 @@ $$
 \delta &= -\frac{w_i}{[H^{-1}]_{ii}}H^{-1}e_i
 \end{aligned}
 $$
-
-
 
 上述推导中，$[H^{-1}]_{ii}$ 是指"取逆矩阵 i-th 行 i-th 列的元素"，另外推导中涉及矩阵求偏导，请自行补全相关内容。
 
@@ -206,19 +215,24 @@ $$
 
 因此，$w_i$ 的重要性分数 $s_i$ 定义为：
 
-$$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
+$$
+s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}
+$$
 
 ### 用上一节的例子走一遍流程
 
 - 计算 $H^{-1} = \begin{pmatrix} 0.25 & -0.25 \\ -0.25 & 1.25 \end{pmatrix}$
 - 计算权重的重要性分数：
+
   - $s_1 = \frac{1}{2}\frac{1^2}{0.25} = 2$
   - $s_2 = \frac{1}{2}\frac{0.5^2}{1.25} = 0.1$
 
   $s_2 < s_1$，所以要删掉 $w_2$。
-
 - 套公式：
-  $$\delta = -\frac{w_2}{[H^{-1}]_{22}}H^{-1}e_2 = -\frac{0.5}{1.25}\begin{pmatrix} 0.25 & -0.25 \\ -0.25 & 1.25 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0.1 \\ -0.5 \end{pmatrix}$$
+
+  $$
+  \delta = -\frac{w_2}{[H^{-1}]_{22}}H^{-1}e_2 = -\frac{0.5}{1.25}\begin{pmatrix} 0.25 & -0.25 \\ -0.25 & 1.25 \end{pmatrix}\begin{pmatrix} 0 \\ 1 \end{pmatrix} = \begin{pmatrix} 0.1 \\ -0.5 \end{pmatrix}
+  $$
 
   即 $\delta_1 = 0.1$，$\delta_2 = -0.5$，再结合 $\hat{w} = w + \delta$ 可得 $\hat{w}_1 = 1.1$，$\hat{w}_2 = 0$。
 
@@ -229,25 +243,24 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
 - OBC：假设 **同一列权重相关，不同列权重不相关** ，相较于OBS，OBC选择是“本列”的最不重要权重，而不是OBS的全局最不重要权重，复杂度降低。并且由于假设，不同列可以并发推进。
 - OBQ：将 OBC 的思想用于数据量化：在每次量化一个权重后，动态调整其他未量化的权重，抵消/降低误差的累计。OBQ 流程是与 OBC 一致的，但由于量化的是所有权重，而不是OBC 剪枝 $r$ 个权重，所以复杂度高很多。
 
-
-
 ## 2.7.5 OBD/OBS/OBC/OBQ 流程汇总
 
 假设 $W \in \mathbb{R}^{n \times m}$，$X \in \mathbb{R}^{k \times n}$，$Y = XW \in \mathbb{R}^{k \times m}$，$k$ 是校准的样本数量，裁剪掉 $r$ 个权重。
 
-
 ::: details OBD 时间复杂度： $O(kn^2 + nm + nm\log(nm) + r)$
-```Plain Text
+
+```Plain
 1. 用校准数据，计算 Hessian H = x^T X，时间复杂度 O(kn^2)
 2. 计算每个权重的重要性分数，时间复杂度 O(nm)
 3. 按照重要性分数排序，假设是快排，时间复杂度 O(nm log(nm))
 4. 将最不重要的 r 个权重置零，时间复杂度 O(r)
 ```
+
 :::
 
-
 ::: details OBS（原版） 时间复杂度： $O(kN^2 + N^3 + r(N^2+3N))$
-```Plain Text
+
+```Plain
 1. 将权重矩阵拉平 N=nm
 2. 计算全参数量的 Hessian 矩阵 ，时间复杂度 O(kN^2)
 3. 计算 Hessian 逆，时间复杂度 O(N^3)
@@ -263,11 +276,12 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
 
 综上，OBS 时间复杂度：O(kN^2 + N^3 + r(N^2+3N))
 ```
+
 :::
 
-
 ::: details OBS（改进版） 时间复杂度： $O(kn^2 + n^3 + n^2m + r(2nm+n+n^2))$
-```Plain Text
+
+```Plain
 全参数的 Hessian 矩阵是块对角结构，利用此性质进行计算简化，不再使用全参数量的 Hessian，流程如下
 
 1. 计算 Hessian H=X^TX，O(kn^2)
@@ -281,11 +295,12 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
 
 综上，OBS（改进版）时间复杂度：O(kn^2 + n^3 + n^2m + r(2nm+n+n^2))
 ```
+
 :::
 
-
 ::: details OBC 时间复杂度: $O(kn^2 + n^3 + n^2m + r(n^2+3n))$
-```Plain Text
+
+```Plain
 1. 计算 Hessian H=X^TX，O(kn^2)
 2. 计算 Hessian 逆，O(n^3)
 3. 每一列维护一个 Hessian 逆副本，O(mn^2)
@@ -298,12 +313,13 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
     4.3 裁剪，补偿**本列**其他元素，O(n)
     4.4 更新**本列**的 Hessian 逆，O(n^2)
 ```
+
 由于并发，实际的时间复杂度为：$O(kn^2 + n^3 + n^2m + \lceil \frac{r}{m}\rceil(n^2+3n))$
 :::
 
-
 ::: details OBQ 时间复杂度： $O(kn^2 + n^3 + n^2m + nm(n^2+3n))$
-```Plain Text
+
+```Plain
 1. 计算 Hessian H=X^TX，O(kn^2)
 2. 计算 Hessian 逆，O(n^3)
 3. 每一列维护一个 Hessian 逆副本，O(mn^2)
@@ -315,17 +331,17 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
         4.3 量化，补偿**本列**其他元素，O(n)
         4.4 更新**本列**的 Hessian 逆，O(n^2)
 ```
-:::
 
+:::
 
 ## 2.7.6 演进脉络
 
-| 算法 | 核心机制 | 关键假设 |
-| --- | --- | --- |
-| OBD | 用 Hessian 对角线给权重打分，重要性最低的置零 | 权重间不耦合 |
-| OBS | 置零后用 $H^{-1}$ 补偿其他权重 | 全局耦合、逐个剪枝 |
-| OBC | 每列独立维护 $H^{-1}$，列间不相关 | 列间独立 |
-| OBQ | 把 OBC 的列内补偿用于量化 | 列间独立 |
+| 算法             | 核心机制                                        | 关键假设           |
+| ---------------- | ----------------------------------------------- | ------------------ |
+| OBD              | 用 Hessian 对角线给权重打分，重要性最低的置零   | 权重间不耦合       |
+| OBS              | 置零后用 $H^{-1}$ 补偿其他权重                | 全局耦合、逐个剪枝 |
+| OBC              | 每列独立维护 $H^{-1}$，列间不相关             | 列间独立           |
+| OBQ              | 把 OBC 的列内补偿用于量化                       | 列间独立           |
 | [GPTQ](./gptq.md) | 固定顺序 + Cholesky + 批处理，把 OBQ 加速到可用 | 固定顺序误差可接受 |
 
 ## 小结
@@ -335,7 +351,7 @@ $$s_i = \frac{1}{2}\frac{w_i^2}{[H^{-1}]_{ii}}$$
 ## 参考文献
 
 [^1]: [Optimal Brain Damage](https://proceedings.neurips.cc/paper/1989/file/6c9882bbac1c7093bd25041881277658-Paper.pdf)
-
+    
 [^2]: [Optimal Brain Surgeon: Extensions and performance comparisons](https://proceedings.neurips.cc/paper/1993/file/b056eb1587586b71e2da9acfe4fbd19e-Paper.pdf)
-
+    
 [^3]: [Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning](https://openreview.net/forum?id=ksVGCOlOEba)
