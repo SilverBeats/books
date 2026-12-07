@@ -11,7 +11,7 @@ export const zhSidebar = sidebar({
       text: "Chapter2 权重量化",
       icon: "list",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       prefix: "ch02-quantization",
       children: [
         { text: "2.1 概述", link: "overview" },
@@ -32,7 +32,7 @@ export const zhSidebar = sidebar({
       text: "Chapter3 KVCache",
       icon: "list",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       prefix: "ch03-kvcache",
       children: [
         { text: "3.1 概述", link: "overview" },
@@ -50,7 +50,7 @@ export const zhSidebar = sidebar({
       text: "Chapter4 少算",
       icon: "list",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       prefix: "ch04-less-compute",
       children: [
         { text: "4.1 概述", link: "overview" },
@@ -66,7 +66,7 @@ export const zhSidebar = sidebar({
       text: "Chapter5 推理系统",
       icon: "list",
       collapsible: true,
-      expanded: true,
+      expanded: false,
       prefix: "ch05-system",
       children: [
         { text: "5.1 概述", link: "overview" },
