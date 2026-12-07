@@ -99,7 +99,7 @@ export default hopeTheme({
     // 评论（Giscus）：需先在 GitHub 仓库开启 Discussions，再填入 repoId / categoryId
     comment: {
       provider: "Giscus",
-      repo: "silverbeats/llm_infer_book",
+      repo: "silverbeats/books",
       repoId: "R_kgDOWG_iWA",
       category: "Q&A",
       categoryId: "DIC_kwDOWG_iWM4DMu50",
