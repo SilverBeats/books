@@ -1,9 +1,7 @@
 ---
 title: 5.7 并行与通信：卡多了不一定快
 icon: network-wired
-order: 7
 ---
-
 # 5.7 并行与通信：卡多了不一定快
 
 ## 5.7.1 张量并行：每层两次 all-reduce

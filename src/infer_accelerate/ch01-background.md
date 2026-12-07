@@ -2,7 +2,6 @@
 title: 第 1 章 背景概述
 icon: circle-info
 ---
-
 ## 1.1 从序列模型到 Transformer
 
 语言模型做的事情，本质上是在给定前文的情况下猜下一个词。这个任务在 Transformer 出现之前由循环神经网络承担：模型一步步读入序列，把历史信息压进一个固定长度的隐藏状态，再据此预测下一个词。循环结构带来两个难以绕开的后果——训练时无法在时间维度上并行，长距离依赖只能靠有限的隐状态传递，序列越长，丢失的信息越多。
@@ -21,12 +20,12 @@ Transformer 之后，这个领域最显眼的变化是参数量的增长。
 
 **表 1-1　几个有代表性的模型**
 
-| 模型 | 参数量 | 备注 |
-| --- | --- | --- |
-| GPT-3 | 175B | 密集模型，少样本学习能力的分水岭 |
-| PaLM | 540B | 密集模型，推理能力显著提升 |
-| Chinchilla | 70B | 提出参数量与数据量应同比例扩展 |
-| Llama 3 | 405B | 开源权重，支持 128K 上下文 |
+| 模型        | 参数量           | 备注                                 |
+| ----------- | ---------------- | ------------------------------------ |
+| GPT-3       | 175B             | 密集模型，少样本学习能力的分水岭     |
+| PaLM        | 540B             | 密集模型，推理能力显著提升           |
+| Chinchilla  | 70B              | 提出参数量与数据量应同比例扩展       |
+| Llama 3     | 405B             | 开源权重，支持 128K 上下文           |
 | DeepSeek-V3 | 671B（激活 37B） | 混合专家结构，每次只激活一小部分参数 |
 
 如今千亿参数已是常态，而结构上的变化让规模的含义变得复杂：DeepSeek-V3 的总参数量是 6710 亿，但每个词只会走其中约 370 亿[^5]；Llama 3 把上下文窗口拉到 12.8 万词[^6]。能力确实上来了——代码、数学、长文档理解，很多任务上已经接近可用——但"算一次"的成本，也随着参数量和上下文长度一起被推高了。
@@ -80,11 +79,11 @@ $$
 
 **表 1-2　三张加速卡的算力、带宽与拐点**
 
-| 加速卡 | 算力（BF16/FP16） | 显存带宽 | 拐点（FLOP/Byte） |
-| --- | --- | --- | --- |
-| A100 80GB | 312 TFLOPS | 2.04 TB/s | 153 |
-| H100 SXM | 989 TFLOPS | 3.35 TB/s | 295 |
-| H20 | 148 TFLOPS | 4.0 TB/s | 37 |
+| 加速卡    | 算力（BF16/FP16） | 显存带宽  | 拐点（FLOP/Byte） |
+| --------- | ----------------- | --------- | ----------------- |
+| A100 80GB | 312 TFLOPS        | 2.04 TB/s | 153               |
+| H100 SXM  | 989 TFLOPS        | 3.35 TB/s | 295               |
+| H20       | 148 TFLOPS        | 4.0 TB/s  | 37                |
 
 表 1-2 值得多看两眼。H100 的拐点接近 300，意味着一个任务如果每搬一字节只算不到三百次浮点，它就注定跑不满这张卡。而 H20 的拐点只有 37——它的带宽与 H100 同量级，算力却弱得多，因此几乎任何真实负载在它上面都是带宽受限的。这也解释了一个常被忽略的现象：某些"算力弱"的卡跑大模型推理并不慢，因为推理本来就不缺算力。
 
@@ -118,7 +117,7 @@ $$
 
 $B$ 增大时，这个值先线性上升，然后被分母里的 KV 项拖住，最终趋于上限 $2P / \text{KV}_{\text{seq}}$。仍以 70B 模型为例，单个序列的 KV Cache 在 8K 上下文下约 2.7 GB，上限只有约 52 FLOP/Byte；上下文拉到 32K，上限跌到 13 左右。
 
-![把 prefill 与 decode 放到同一张 roofline 上](/assets/quantization/roofline-decode-bound.png "图 1-1　解码阶段的算术强度比拐点低一个数量级以上。(a) 同一张 H100 上，prefill 贴着算力上限，decode 落在带宽斜线上；(b) 加大批大小只能把算术强度推向渐近上限，长上下文下这个上限远低于拐点。")
+![把 prefill 与 decode 放到同一张 roofline 上](/assets/infer_accelerate/roofline-decode-bound.png "图 1-1　解码阶段的算术强度比拐点低一个数量级以上。(a) 同一张 H100 上，prefill 贴着算力上限，decode 落在带宽斜线上；(b) 加大批大小只能把算术强度推向渐近上限，长上下文下这个上限远低于拐点。")
 
 图 1-1(b) 给出的结论比"批处理有用"更进一步：**上下文中等以上时，无论批大小怎么加，解码都够不到拐点**。这不是调参问题，而是结构问题。
 
@@ -136,13 +135,13 @@ $B$ 增大时，这个值先线性上升，然后被分母里的 KV 项拖住，
 
 **表 1-3　解码阶段的五个受限点**
 
-| 受限点 | 具体表现 | 主要缓解手段 |
-| --- | --- | --- |
-| 权重访存 | 每个词都要把全部权重读一遍 | 权重量化、稀疏激活 |
-| KV Cache 访存 | 每步重读整段历史，随上下文线性增长 | KV 量化、GQA/MLA、分页与复用、稀疏化 |
-| 显存容量 | KV 占满显存，并发数上不去 | 量化、分页、卸载、分离部署 |
-| 注意力计算 | 长上下文下 $O(L^2)$ 计算与分块搬运 | FlashAttention、低精度计算、稀疏注意力 |
-| 调度与通信 | 批次空转、长提示词阻塞、卡间同步 | 连续批处理、分块预填充、PD 分离、投机解码 |
+| 受限点        | 具体表现                             | 主要缓解手段                              |
+| ------------- | ------------------------------------ | ----------------------------------------- |
+| 权重访存      | 每个词都要把全部权重读一遍           | 权重量化、稀疏激活                        |
+| KV Cache 访存 | 每步重读整段历史，随上下文线性增长   | KV 量化、GQA/MLA、分页与复用、稀疏化      |
+| 显存容量      | KV 占满显存，并发数上不去            | 量化、分页、卸载、分离部署                |
+| 注意力计算    | 长上下文下 $O(L^2)$ 计算与分块搬运 | FlashAttention、低精度计算、稀疏注意力    |
+| 调度与通信    | 批次空转、长提示词阻塞、卡间同步     | 连续批处理、分块预填充、PD 分离、投机解码 |
 
 下面逐个说明它们卡在哪，以及各自的解法大致靠什么原理生效。这里只讲到"为什么有效"的层次，具体实现留待后文。
 
@@ -212,45 +211,45 @@ Roofline 给了这套直觉一个可计算的形状：任务撞上算力墙还�
 ## 参考文献
 
 [^1]: [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-
+    
 [^2]: [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
-
+    
 [^3]: [PaLM: Scaling Language Modeling with Pathways](https://arxiv.org/abs/2204.02311)
-
+    
 [^4]: [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
-
+    
 [^5]: [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)
-
+    
 [^6]: [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783)
-
+    
 [^7]: [Roofline: An Insightful Visual Performance Model for Multicore Architectures](https://doi.org/10.1145/1498765.1498785)
-
+    
 [^8]: [A Systematic Characterization of LLM Inference on GPUs](https://arxiv.org/abs/2512.01644)
-
+    
 [^9]: [xDeepServe: Model-as-a-Service on Huawei CloudMatrix384](https://arxiv.org/abs/2508.02520)
-
+    
 [^10]: [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
-
+    
 [^11]: [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
-
+    
 [^12]: [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438)
-
+    
 [^13]: [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
-
+    
 [^14]: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
-
+    
 [^15]: [KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization](https://arxiv.org/abs/2401.18079)
-
+    
 [^16]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
-
+    
 [^17]: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
-
+    
 [^18]: [SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration](https://arxiv.org/abs/2410.02367)
-
+    
 [^19]: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)
-
+    
 [^20]: [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://dl.acm.org/doi/10.1145/3691938.3691945)
-
+    
 [^21]: [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670)
-
+    
 [^22]: [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)

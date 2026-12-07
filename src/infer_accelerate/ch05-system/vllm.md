@@ -1,9 +1,7 @@
 ---
 title: 5.5 vLLM 的架构
 icon: cubes
-order: 5
 ---
-
 # 5.5 vLLM 的架构
 
 ## 5.5.1 先读一个 1200 行的实现
@@ -33,13 +31,13 @@ nanovllm/
 
 五层职责：
 
-| 层 | 管什么 | 对应本书 |
-| --- | --- | --- |
-| `llm_engine` | 主循环：调度、执行、更新状态 | 5.2 |
-| `scheduler` | 这一步算谁、是 prefill 还是 decode | 5.4 |
-| `block_manager` | 块怎么分、怎么共享、怎么回收 | 5.3 |
-| `model_runner` | 怎么算：前向、写 KV、采样 | 第 2–4 章 |
-| `layers` / `models` | 算子长什么样 | 5.6 |
+| 层                      | 管什么                             | 对应本书   |
+| ----------------------- | ---------------------------------- | ---------- |
+| `llm_engine`          | 主循环：调度、执行、更新状态       | 5.2        |
+| `scheduler`           | 这一步算谁、是 prefill 还是 decode | 5.4        |
+| `block_manager`       | 块怎么分、怎么共享、怎么回收       | 5.3        |
+| `model_runner`        | 怎么算：前向、写 KV、采样          | 第 2–4 章 |
+| `layers` / `models` | 算子长什么样                       | 5.6        |
 
 读代码的顺序建议：`example.py`（怎么用）→ `llm_engine.py`（主循环）→ `scheduler.py`（选谁）→ `block_manager.py`（存哪）→ `model_runner.py`（怎么算）。不要从 `models/` 开始，那里只有一层层的矩阵乘。
 
@@ -65,12 +63,12 @@ LLM.generate(prompts, sampling_params)
 
 `Sequence` 是一个请求在内存里的全部状态：
 
-| 字段 | 作用 |
-| --- | --- |
-| `token_ids` | prompt + 已生成的 token |
-| `block_table` | 逻辑块号 → 物理块号 |
-| `status` | waiting / running / finished |
-| `num_cached_tokens` | 已算过、KV 还在的 token 数 |
+| 字段                  | 作用                         |
+| --------------------- | ---------------------------- |
+| `token_ids`         | prompt + 已生成的 token      |
+| `block_table`       | 逻辑块号 → 物理块号         |
+| `status`            | waiting / running / finished |
+| `num_cached_tokens` | 已算过、KV 还在的 token 数   |
 
 `block_table` 就是 5.3.2 那张表，也是 PagedAttention[^1] 的核心数据结构。`num_cached_tokens` 决定 prefill 要不要重算——前缀缓存命中时，它等于命中长度，prefill 只需算剩下的部分。
 
@@ -123,12 +121,12 @@ self.running = deque()   # 正在 decode 的
 
 按"读者最可能踩到"排序，生产版多出来的是：
 
-| 多出来的 | 解决什么 |
-| --- | --- |
-| 调度策略（优先级、SLA、chunked prefill 配比） | 5.4 的那些旋钮 |
-| 量化（各种 kernel、按需反量化） | 第 2、3 章 |
-| 分布式（多机、PD 分离、专家并行） | 5.7 |
-| 前端与服务化（OpenAI 兼容 API、流式、指标） | 5.8 |
+| 多出来的                                            | 解决什么         |
+| --------------------------------------------------- | ---------------- |
+| 调度策略（优先级、SLA、chunked prefill 配比）       | 5.4 的那些旋钮   |
+| 量化（各种 kernel、按需反量化）                     | 第 2、3 章       |
+| 分布式（多机、PD 分离、专家并行）                   | 5.7              |
+| 前端与服务化（OpenAI 兼容 API、流式、指标）         | 5.8              |
 | 动态 shape 与编译（多档 CUDA graph、torch.compile） | 减少每步固定开销 |
 
 一句话：**nano 是骨架，生产版是骨架 + 每根骨头上长出来的肌肉**。读骨架能懂原理，读肌肉才知道为什么线上要调那么多参数。
@@ -158,5 +156,5 @@ vLLM 的架构可以分成"引擎—调度—块管理—执行器—算子"五�
 ## 参考文献
 
 [^1]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
-
+    
 [^2]: [nano-vllm: A lightweight vLLM implementation built from scratch](https://github.com/GeeeekExplorer/nano-vllm)

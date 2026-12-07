@@ -1,9 +1,7 @@
 ---
 title: 4.2 稀疏激活：MoE
 icon: sitemap
-order: 2
 ---
-
 # 4.2 稀疏激活：MoE
 
 ## 4.2.1 一个模型可以"很大但很快"
@@ -12,11 +10,11 @@ order: 2
 
 MoE 把这个绑定拆开：模型里存 $P$ 个参数，但每个 token 只走其中 $k$ 个专家，实际参与计算的只有 $P_{\text{active}} \ll P$。于是"存得多、算得少"第一次可以同时成立。
 
-| 模型 | 总参数 | 每 token 激活 | 比例 |
-| --- | --- | --- | --- |
-| Switch Transformer | 1.6 T | ~1% 每 token | 稀疏度极高 |
-| Mixtral 8×7B | 46.7 B | 12.9 B | 约 28% |
-| DeepSeek-V3 | 671 B | 37 B | 约 5.5% |
+| 模型               | 总参数 | 每 token 激活 | 比例       |
+| ------------------ | ------ | ------------- | ---------- |
+| Switch Transformer | 1.6 T  | ~1% 每 token  | 稀疏度极高 |
+| Mixtral 8×7B      | 46.7 B | 12.9 B        | 约 28%     |
+| DeepSeek-V3        | 671 B  | 37 B          | 约 5.5%    |
 
 ## 4.2.2 路由：每个 token 只走 $k$ 个专家
 
@@ -72,7 +70,7 @@ MoE 用路由把"总参数"与"每 token 计算量"解耦，让模型可以继�
 ## 参考文献
 
 [^1]: [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961)
-
+    
 [^2]: [Mixtral of Experts](https://arxiv.org/abs/2401.04088)
-
+    
 [^3]: [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)

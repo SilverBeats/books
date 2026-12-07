@@ -1,9 +1,7 @@
 ---
 title: 3.1 概述
 icon: circle-info
-order: 1
 ---
-
 # 3.1 概述
 
 ## 3.1.1 权重之后，下一个受限点

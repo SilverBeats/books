@@ -1,7 +1,6 @@
 ---
 title: 3.7 深入 KDA：一个状态怎么被精确改写
 icon: pen-nib
-order: 7
 ---
 
 # 3.7 深入 KDA：一个状态怎么被精确改写
