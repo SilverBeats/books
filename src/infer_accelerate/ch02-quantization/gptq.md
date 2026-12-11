@@ -157,10 +157,10 @@ GPTQ 的三项工程改造，本质上都是「用一点点最优性换巨大的
 
 ## 参考文献
 
-[^1]: [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
+[^1]: Frantar et al. *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers*. ICLR 2023. [arXiv:2210.17323](https://arxiv.org/abs/2210.17323).
     
-[^2]: [大模型量化](https://cloud.tencent.cn/developer/techpedia/2672)
+[^2]: *大模型量化*. [Link](https://cloud.tencent.cn/developer/techpedia/2672).
     
-[^3]: [Calibrating Beyond English: Language Diversity for Better Quantized Multilingual LLMs](https://arxiv.org/abs/2601.18306v1)
+[^3]: Chimoto et al. *Calibrating Beyond English: Language Diversity for Better Quantized Multilingual LLM*. EACL 2026. [arXiv:2601.18306](https://arxiv.org/abs/2601.18306).
     
-[^4]: [Activation-Informed Merging of Large Language Models](https://arxiv.org/abs/2502.02421)
+[^4]: Nobari et al. *Activation-Informed Merging of Large Language Models*. 2025. [arXiv:2502.02421](https://arxiv.org/abs/2502.02421).

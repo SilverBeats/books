@@ -66,6 +66,6 @@ MLA 的关键工程点在于**矩阵吸收**：训练时 $K = c_t W_{UK}$，但�
 
 ## 参考文献
 
-[^1]: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
+[^1]: DeepSeek-AI et al. *DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model*. 2024. [arXiv:2405.04434](https://arxiv.org/abs/2405.04434).
     
-[^2]: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)
+[^2]: Yuan et al. *Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention*. 2025. [arXiv:2502.11089](https://arxiv.org/abs/2502.11089).

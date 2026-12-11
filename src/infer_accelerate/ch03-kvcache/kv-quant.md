@@ -63,8 +63,8 @@ KV 量化和权重量化共享同一套工具（scale、分组、离群处理）
 
 ## 参考文献
 
-[^1]: [KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization](https://arxiv.org/abs/2401.18079)
+[^1]: Hooper et al. *KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization*. NeurIPS 2024. [arXiv:2401.18079](https://arxiv.org/abs/2401.18079).
     
-[^2]: [KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache](https://arxiv.org/abs/2402.02750)
+[^2]: Liu et al. *KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache*. ICML 2024. [arXiv:2402.02750](https://arxiv.org/abs/2402.02750).
     
-[^3]: [SnapMLA: Efficient Long-Context MLA Inference via Low-Rank KV Cache Compression](https://arxiv.org/abs/2602.10718)
+[^3]: Zhang et al. *SnapMLA: Efficient Long-Context MLA Decoding via Hardware-Aware FP8 Quantized Pipelining*. 2026. [arXiv:2602.10718](https://arxiv.org/abs/2602.10718).

@@ -70,8 +70,8 @@ MoE 用路由把"总参数"与"每 token 计算量"解耦，让模型可以继�
 
 ## 参考文献
 
-[^1]: [Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity](https://arxiv.org/abs/2101.03961)
+[^1]: Fedus et al. *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity*. 2021. [arXiv:2101.03961](https://arxiv.org/abs/2101.03961).
     
-[^2]: [Mixtral of Experts](https://arxiv.org/abs/2401.04088)
+[^2]: Jiang et al. *Mixtral of Experts*. 2024. [arXiv:2401.04088](https://arxiv.org/abs/2401.04088).
     
-[^3]: [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)
+[^3]: DeepSeek-AI et al. *DeepSeek-V3 Technical Report*. 2024. [arXiv:2412.19437](https://arxiv.org/abs/2412.19437).

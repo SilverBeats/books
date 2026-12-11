@@ -142,4 +142,4 @@ AWQ 的出发点和 GPTQ 不同：它不问「怎么补偿误差」，而问「�
 
 ## 参考文献
 
-[^1]: [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
+[^1]: Lin et al. *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration*. MLSys 2024. [arXiv:2306.00978](https://arxiv.org/abs/2306.00978).
