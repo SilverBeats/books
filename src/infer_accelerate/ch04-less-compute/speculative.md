@@ -72,8 +72,8 @@ $\alpha = 0.8$、$\gamma = 4$ 时是 3.36 个；$\alpha = 0.6$、$\gamma = 4$ �
 
 ## 参考文献
 
-[^1]: [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
+[^1]: Leviathan et al. *Fast Inference from Transformers via Speculative Decoding*. ICML 2023. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192).
     
-[^2]: [Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads](https://arxiv.org/abs/2401.10774)
+[^2]: Cai et al. *Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads*. 2024. [arXiv:2401.10774](https://arxiv.org/abs/2401.10774).
     
-[^3]: [EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty](https://arxiv.org/abs/2406.16858)
+[^3]: Li et al. *EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees*. 2024. [arXiv:2406.16858](https://arxiv.org/abs/2406.16858).

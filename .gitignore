@@ -3,3 +3,9 @@ src/.vuepress/.cache/
 src/.vuepress/.temp/
 src/.vuepress/dist/
 .vscode
+.idea
+.DS_Store
+.codex
+.claude
+.dsh
+.codegraph

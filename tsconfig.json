@@ -7,7 +7,7 @@
   "include": [
     "src/.vuepress/**/*.ts",
     "src/.vuepress/**/*.vue"
-  ],
+, "src/.vuepress/sidebar/infer_accelerate.js"  ],
   "exclude": [
     "node_modules"
   ]

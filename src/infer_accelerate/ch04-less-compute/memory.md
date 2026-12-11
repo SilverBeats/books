@@ -64,8 +64,8 @@ KDA 那类"先衰减再写入"的改进，本质是在这个固定容量里做**
 
 ## 参考文献
 
-[^1]: [Learning to Compress Prompts with Gist Tokens](https://arxiv.org/abs/2304.08467)
+[^1]: Mu et al. *Learning to Compress Prompts with Gist Tokens*. NeurIPS 2023. [arXiv:2304.08467](https://arxiv.org/abs/2304.08467).
     
-[^2]: [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)
+[^2]: Packer et al. *MemGPT: Towards LLMs as Operating Systems*. 2023. [arXiv:2310.08560](https://arxiv.org/abs/2310.08560).
     
-[^3]: [In-context Autoencoder for Context Compression in a Large Language Model](https://arxiv.org/abs/2307.06945)
+[^3]: Ge et al. *In-context Autoencoder for Context Compression in a Large Language Model*. ICLR 2024. [arXiv:2307.06945](https://arxiv.org/abs/2307.06945).

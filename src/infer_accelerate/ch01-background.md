@@ -211,46 +211,46 @@ Roofline 给了这套直觉一个可计算的形状：任务撞上算力墙还�
 
 ## 参考文献
 
-[^1]: [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+[^1]: Vaswani et al. *Attention Is All You Need*. 2017. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
     
-[^2]: [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165)
+[^2]: Brown et al. *Language Models are Few-Shot Learners*. 2020. [arXiv:2005.14165](https://arxiv.org/abs/2005.14165).
     
-[^3]: [PaLM: Scaling Language Modeling with Pathways](https://arxiv.org/abs/2204.02311)
+[^3]: Chowdhery et al. *PaLM: Scaling Language Modeling with Pathways*. 2022. [arXiv:2204.02311](https://arxiv.org/abs/2204.02311).
     
-[^4]: [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)
+[^4]: Hoffmann et al. *Training Compute-Optimal Large Language Models*. 2022. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556).
     
-[^5]: [DeepSeek-V3 Technical Report](https://arxiv.org/abs/2412.19437)
+[^5]: DeepSeek-AI et al. *DeepSeek-V3 Technical Report*. 2024. [arXiv:2412.19437](https://arxiv.org/abs/2412.19437).
     
-[^6]: [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783)
+[^6]: Grattafiori et al. *The Llama 3 Herd of Models*. 2024. [arXiv:2407.21783](https://arxiv.org/abs/2407.21783).
     
-[^7]: [Roofline: An Insightful Visual Performance Model for Multicore Architectures](https://doi.org/10.1145/1498765.1498785)
+[^7]: Williams et al. *Roofline: An Insightful Visual Performance Model for Multicore Architectures*. CACM 2009. [DOI:10.1145/1498765.1498785](https://doi.org/10.1145/1498765.1498785).
     
-[^8]: [A Systematic Characterization of LLM Inference on GPUs](https://arxiv.org/abs/2512.01644)
+[^8]: Wang et al. *A Systematic Characterization of LLM Inference on GPUs*. 2025. [arXiv:2512.01644](https://arxiv.org/abs/2512.01644).
     
-[^9]: [xDeepServe: Model-as-a-Service on Huawei CloudMatrix384](https://arxiv.org/abs/2508.02520)
+[^9]: Xiao et al. *Huawei Cloud Model-as-a-Service on the CloudMatrix384 SuperPod*. 2025. [arXiv:2508.02520](https://arxiv.org/abs/2508.02520).
     
-[^10]: [GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers](https://arxiv.org/abs/2210.17323)
+[^10]: Frantar et al. *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers*. ICLR 2023. [arXiv:2210.17323](https://arxiv.org/abs/2210.17323).
     
-[^11]: [AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration](https://arxiv.org/abs/2306.00978)
+[^11]: Lin et al. *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration*. MLSys 2024. [arXiv:2306.00978](https://arxiv.org/abs/2306.00978).
     
-[^12]: [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438)
+[^12]: Xiao et al. *SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models*. ICML 2023. [arXiv:2211.10438](https://arxiv.org/abs/2211.10438).
     
-[^13]: [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245)
+[^13]: Ainslie et al. *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints*. EMNLP 2023. [arXiv:2305.13245](https://arxiv.org/abs/2305.13245).
     
-[^14]: [DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model](https://arxiv.org/abs/2405.04434)
+[^14]: DeepSeek-AI et al. *DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model*. 2024. [arXiv:2405.04434](https://arxiv.org/abs/2405.04434).
     
-[^15]: [KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization](https://arxiv.org/abs/2401.18079)
+[^15]: Hooper et al. *KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization*. NeurIPS 2024. [arXiv:2401.18079](https://arxiv.org/abs/2401.18079).
     
-[^16]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
+[^16]: Kwon et al. *Efficient Memory Management for Large Language Model Serving with PagedAttention*. SOSP 2023. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180).
     
-[^17]: [FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness](https://arxiv.org/abs/2205.14135)
+[^17]: Dao et al. *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*. 2022. [arXiv:2205.14135](https://arxiv.org/abs/2205.14135).
     
-[^18]: [SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration](https://arxiv.org/abs/2410.02367)
+[^18]: Zhang et al. *SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration*. ICLR 2025. [arXiv:2410.02367](https://arxiv.org/abs/2410.02367).
     
-[^19]: [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](https://arxiv.org/abs/2502.11089)
+[^19]: Yuan et al. *Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention*. 2025. [arXiv:2502.11089](https://arxiv.org/abs/2502.11089).
     
-[^20]: [Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://dl.acm.org/doi/10.1145/3691938.3691945)
+[^20]: *Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve*. [Link](https://dl.acm.org/doi/10.1145/3691938.3691945).
     
-[^21]: [DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://arxiv.org/abs/2401.09670)
+[^21]: Zhong et al. *DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving*. OSDI 2024. [arXiv:2401.09670](https://arxiv.org/abs/2401.09670).
     
-[^22]: [Fast Inference from Transformers via Speculative Decoding](https://arxiv.org/abs/2211.17192)
+[^22]: Leviathan et al. *Fast Inference from Transformers via Speculative Decoding*. ICML 2023. [arXiv:2211.17192](https://arxiv.org/abs/2211.17192).

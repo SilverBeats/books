@@ -66,8 +66,8 @@ $$
 
 ## 参考文献
 
-[^1]: [SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot](https://arxiv.org/abs/2301.00774)
+[^1]: Frantar and Alistarh *SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot*. 2023. [arXiv:2301.00774](https://arxiv.org/abs/2301.00774).
     
-[^2]: [A Simple and Effective Pruning Approach for Large Language Models](https://arxiv.org/abs/2306.11695)
+[^2]: Sun et al. *A Simple and Effective Pruning Approach for Large Language Models*. ICLR 2024. [arXiv:2306.11695](https://arxiv.org/abs/2306.11695).
     
-[^3]: [Distilling the Knowledge in a Neural Network](https://arxiv.org/abs/1503.02531)
+[^3]: Hinton et al. *Distilling the Knowledge in a Neural Network*. NIPS 2014 Deep Learning Workshop. [arXiv:1503.02531](https://arxiv.org/abs/1503.02531).

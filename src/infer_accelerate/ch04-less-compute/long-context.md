@@ -70,10 +70,10 @@ icon: ruler-horizontal
 
 ## 参考文献
 
-[^1]: [RoFormer: Enhanced Transformer with Rotary Position Embedding](https://arxiv.org/abs/2104.09864)
+[^1]: Su et al. *RoFormer: Enhanced Transformer with Rotary Position Embedding*. 2021. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864).
     
-[^2]: [YaRN: Efficient Context Window Extension of Large Language Models](https://arxiv.org/abs/2309.00071)
+[^2]: Peng et al. *YaRN: Efficient Context Window Extension of Large Language Models*. 2023. [arXiv:2309.00071](https://arxiv.org/abs/2309.00071).
     
-[^3]: [RULER: What&amp;#39;s the Real Context Size of Your Long-Context Language Models?](https://arxiv.org/abs/2404.06654)
+[^3]: Hsieh et al. *RULER: What's the Real Context Size of Your Long-Context Language Models?*. COLM 2024. [arXiv:2404.06654](https://arxiv.org/abs/2404.06654).
     
-[^4]: [LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks](https://arxiv.org/abs/2412.15204)
+[^4]: Bai et al. *LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks*. 2024. [arXiv:2412.15204](https://arxiv.org/abs/2412.15204).

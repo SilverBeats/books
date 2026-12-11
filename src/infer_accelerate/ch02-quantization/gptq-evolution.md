@@ -350,8 +350,8 @@ $$
 
 ## 参考文献
 
-[^1]: [Optimal Brain Damage](https://proceedings.neurips.cc/paper/1989/file/6c9882bbac1c7093bd25041881277658-Paper.pdf)
+[^1]: *Optimal Brain Damage*. [Link](https://proceedings.neurips.cc/paper/1989/file/6c9882bbac1c7093bd25041881277658-Paper.pdf).
     
-[^2]: [Optimal Brain Surgeon: Extensions and performance comparisons](https://proceedings.neurips.cc/paper/1993/file/b056eb1587586b71e2da9acfe4fbd19e-Paper.pdf)
+[^2]: *Optimal Brain Surgeon: Extensions and performance comparisons*. [Link](https://proceedings.neurips.cc/paper/1993/file/b056eb1587586b71e2da9acfe4fbd19e-Paper.pdf).
     
-[^3]: [Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning](https://openreview.net/forum?id=ksVGCOlOEba)
+[^3]: *Optimal Brain Compression: A Framework for Accurate Post-Training Quantization and Pruning*. [Link](https://openreview.net/forum?id=ksVGCOlOEba).

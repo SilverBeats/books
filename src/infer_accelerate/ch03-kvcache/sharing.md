@@ -56,8 +56,8 @@ PD 分离的代价很直接：一份 KV 要在网络上走一趟。还是那个 
 
 ## 参考文献
 
-[^1]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
+[^1]: Kwon et al. *Efficient Memory Management for Large Language Model Serving with PagedAttention*. SOSP 2023. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180).
     
-[^2]: [SGLang: Efficient Execution of Structured Language Model Programs](https://arxiv.org/abs/2312.07104)
+[^2]: Zheng et al. *SGLang: Efficient Execution of Structured Language Model Programs*. 2023. [arXiv:2312.07104](https://arxiv.org/abs/2312.07104).
     
-[^3]: [Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving](https://arxiv.org/abs/2407.00079)
+[^3]: Qin et al. *Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving*. 2024. [arXiv:2407.00079](https://arxiv.org/abs/2407.00079).

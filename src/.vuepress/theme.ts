@@ -50,6 +50,8 @@ export default hopeTheme({
     imgSize: true,
     include: true,
     mark: true,
+    // Mermaid 流程图（需要安装 mermaid 包）
+    mermaid: true,
     stylize: [
       {
         matcher: "重点",

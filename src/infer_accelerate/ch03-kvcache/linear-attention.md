@@ -113,18 +113,18 @@ $$
 
 ## 参考文献
 
-[^1]: [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236)
+[^1]: Katharopoulos et al. *Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention*. ICML 2020. [arXiv:2006.16236](https://arxiv.org/abs/2006.16236).
     
-[^2]: [Rethinking Attention with Performers](https://arxiv.org/abs/2009.14794)
+[^2]: Choromanski et al. *Rethinking Attention with Performers*. ICLR 2021. [arXiv:2009.14794](https://arxiv.org/abs/2009.14794).
     
-[^3]: [RWKV: Reinventing RNNs for the Transformer Era](https://arxiv.org/abs/2305.13048)
+[^3]: Peng et al. *RWKV: Reinventing RNNs for the Transformer Era*. 2023. [arXiv:2305.13048](https://arxiv.org/abs/2305.13048).
     
-[^4]: [Mamba: Linear-Time Sequence Modeling with Selective State Spaces](https://arxiv.org/abs/2312.00752)
+[^4]: Gu and Dao *Mamba: Linear-Time Sequence Modeling with Selective State Spaces*. 2023. [arXiv:2312.00752](https://arxiv.org/abs/2312.00752).
     
-[^5]: [Gated Linear Attention Transformers with Hardware-Efficient Training](https://arxiv.org/abs/2312.06635)
+[^5]: Yang et al. *Gated Linear Attention Transformers with Hardware-Efficient Training*. 2023. [arXiv:2312.06635](https://arxiv.org/abs/2312.06635).
     
-[^6]: [Parallelizing Linear Transformers with the Delta Rule over Sequence Length](https://arxiv.org/abs/2406.06484)
+[^6]: Yang et al. *Parallelizing Linear Transformers with the Delta Rule over Sequence Length*. 2024. [arXiv:2406.06484](https://arxiv.org/abs/2406.06484).
     
-[^7]: [MiniMax-01: Scaling Foundation Models with Lightning Attention](https://arxiv.org/abs/2501.08313)
+[^7]: MiniMax et al. *MiniMax-01: Scaling Foundation Models with Lightning Attention*. 2025. [arXiv:2501.08313](https://arxiv.org/abs/2501.08313).
     
-[^8]: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+[^8]: Kimi Team et al. *Kimi Linear: An Expressive, Efficient Attention Architecture*. 2025. [arXiv:2510.26692](https://arxiv.org/abs/2510.26692).

@@ -76,4 +76,4 @@ SmoothQuant 用一个恒等变换，把"激活离群"这个分布问题，转成
 
 ## 参考文献
 
-[^1]: [SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models](https://arxiv.org/abs/2211.10438)
+[^1]: Xiao et al. *SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models*. ICML 2023. [arXiv:2211.10438](https://arxiv.org/abs/2211.10438).

@@ -156,6 +156,6 @@ vLLM 的架构可以分成"引擎—调度—块管理—执行器—算子"五�
 
 ## 参考文献
 
-[^1]: [Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)
+[^1]: Kwon et al. *Efficient Memory Management for Large Language Model Serving with PagedAttention*. SOSP 2023. [arXiv:2309.06180](https://arxiv.org/abs/2309.06180).
     
-[^2]: [nano-vllm: A lightweight vLLM implementation built from scratch](https://github.com/GeeeekExplorer/nano-vllm)
+[^2]: *nano-vllm: A lightweight vLLM implementation built from scratch*. [Link](https://github.com/GeeeekExplorer/nano-vllm).

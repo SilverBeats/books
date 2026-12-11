@@ -178,10 +178,10 @@ KDA 的整条改进线可以压成三步：先把"只加不改"换成"查表补�
 
 ## 参考文献
 
-[^1]: [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236)
+[^1]: Katharopoulos et al. *Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention*. ICML 2020. [arXiv:2006.16236](https://arxiv.org/abs/2006.16236).
     
-[^2]: [Parallelizing Linear Transformers with the Delta Rule over Sequence Length](https://arxiv.org/abs/2406.06484)
+[^2]: Yang et al. *Parallelizing Linear Transformers with the Delta Rule over Sequence Length*. 2024. [arXiv:2406.06484](https://arxiv.org/abs/2406.06484).
     
-[^3]: [Gated Linear Attention Transformers with Hardware-Efficient Training](https://arxiv.org/abs/2312.06635)
+[^3]: Yang et al. *Gated Linear Attention Transformers with Hardware-Efficient Training*. 2023. [arXiv:2312.06635](https://arxiv.org/abs/2312.06635).
     
-[^4]: [Kimi Linear: An Expressive, Efficient Attention Architecture](https://arxiv.org/abs/2510.26692)
+[^4]: Kimi Team et al. *Kimi Linear: An Expressive, Efficient Attention Architecture*. 2025. [arXiv:2510.26692](https://arxiv.org/abs/2510.26692).
