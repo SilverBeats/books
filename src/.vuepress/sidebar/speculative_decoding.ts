@@ -29,9 +29,8 @@ export const speculative_decoding_sidebar = [
       { text: "2.4 拒绝采样修正", link: "rejection" },
       { text: "2.5 期望接受长度与加速比", link: "length" },
       { text: "2.6 树与并行验证", link: "tree" },
-      { text: "2.7 k 候选与最优传输", link: "transport" },
-      { text: "2.8 自适应停止与无损边界", link: "adaptive" },
-      { text: "2.9 小结", link: "summary" }
+      { text: "2.7 自适应停止与无损边界", link: "adaptive" },
+      { text: "2.8 小结", link: "summary" }
     ]
   },
   {

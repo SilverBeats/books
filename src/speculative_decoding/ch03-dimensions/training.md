@@ -10,6 +10,9 @@ icon: book
 
 这一节要回答一个问题：草稿器的训练目标应该是什么，为什么「把语言模型 loss 训低」不等于「把 $\alpha$ 训高」。
 
+> **本节用到的第 2 章符号**：$\alpha=\sum_x\min(p(x),q(x))=1-\mathrm{TV}(p,q)$（2.3）；$\mathrm{TV}=\frac12\sum_x|p(x)-q(x)|$；$\mathrm{KL}(p\|q)=\sum_x p\log(p/q)$ 与交叉熵 $\mathrm{CE}=H(p)+\mathrm{KL}(p\|q)$（2.3）；收益由 $\alpha$ 与 $c$ 共同决定，单看 $\alpha$ 不够（2.5）。
+
+
 第 2 章给过一条恒等式：$\alpha=1-\mathrm{TV}(p,q)$。它说明草稿器的质量由两个分布的 TV 决定，而 TV 是一个直接可估的量——拿一小批前缀，分别算 $p$ 与 $q$，就能估出来。问题在于 TV 不好直接优化：它是绝对值之和，梯度性质差。所以实际训练用散度做代理：
 
 $$
