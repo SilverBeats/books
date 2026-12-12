@@ -9,3 +9,4 @@ src/.vuepress/dist/
 .claude
 .dsh
 .codegraph
+.agent-tmp/
