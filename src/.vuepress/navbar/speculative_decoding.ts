@@ -4,10 +4,9 @@ export const speculative_decoding_navbar = {
     prefix: "/speculative_decoding/",
     children: [
         { text: "前言", link: "" },
-        { text: "Chapter1 背景概述", link: "ch01-background/overview" },
-        { text: "Chapter2 数学背景", icon: "list", link: "ch02-math/overview" },
-        { text: "Chapter3 设计维度", icon: "grid", link: "ch03-dimensions/overview" },
-        { text: "Chapter4 代表性方法", icon: "bolt", link: "ch04-methods/overview" },
-        { text: "Chapter5 数据集与评估", icon: "table", link: "ch05-evaluation/overview" }
+        { text: "Chapter1 背景概述", link: "ch01-background" },
+        { text: "Chapter2 范式的开始", link: "ch02-foundation" },
+        { text: "Chapter3 方法介绍", link: "ch03-draft-model/intro" },
+        { text: "Chapter4 数据集与评估", link: "ch04-evaluation/intro" }
     ]
 }

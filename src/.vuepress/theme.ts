@@ -45,11 +45,19 @@ export default hopeTheme({
     component: true,
     demo: true,
     figure: true,
-    gfm: true,
     imgLazyload: true,
     imgSize: true,
+    // GFM 警告
+    gfm: true,
     include: true,
+    // 提示容器
+    hint: true,
+    // 可以使用 ::: steps
+    steps: true,
+    // 可使用 == 进行高亮
     mark: true,
+    // 思维导图 npm i -D markmap-lib markmap-toolbar markmap-view
+    markmap: true,
     // Mermaid 流程图（需要安装 mermaid 包）
     mermaid: true,
     stylize: [
@@ -72,10 +80,11 @@ export default hopeTheme({
     tabs: true,
     tasklist: true,
     vPre: true,
-
     // KaTeX 渲染公式
     math: {
       type: "katex",
+      copy: true,
+      mhchem: true
     },
   },
 
